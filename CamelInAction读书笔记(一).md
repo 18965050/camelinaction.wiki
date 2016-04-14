@@ -5,7 +5,7 @@ Apache是一个集成框架. 其核心是路由构建: 路由规则制定, 比�
 
 Camel并不要求数据按照指定的格式传输.
 
-Camel并是不ESB(Enterprise Service Bus). 虽然提供有路由, 转换, 编排等功能, 但其本身只是个*集成框架*
+Camel并不是ESB(Enterprise Service Bus). 虽然提供有路由, 转换, 编排等功能, 但其本身只是个*集成框架*
 
 ### Camel特性
 ![camel特性](attachment/img/1/camel-features.png)
@@ -27,7 +27,7 @@ Header是name-value对, name为字符串格式.value可以是任意Java对象.
 Message还有个Fault标识符,用于某些协议或规范(WSDL,JBI)区分是输出消息(output message)还是错误消息(fault message)
 
 ### Exchange
-Exchange是路由过程中的消息容器. 提供了系统交流的不同方式, 这被称为MEP(Message Exchange Pattern). Exchange包含的消息模式有:
+Exchange是路由过程中的消息容器. 提供了系统交互的不同方式, 这被称为MEP(Message Exchange Pattern). Exchange包含的消息模式有:
 - InOnly: 单向消息(Onw-Way Message). 比如JMS
 - InOut: 请求-响应消息(Request-Response Message).
 
@@ -40,6 +40,7 @@ Exchange是路由过程中的消息容器. 提供了系统交流的不同方式,
 ## Camel 概念
 ### CamelContext
 Camel上下文, 包括:
+
 ![Camel上下文](attachment/img/1/camel-context.png)
  
 这里说明下endpoint,producer和consumer. 

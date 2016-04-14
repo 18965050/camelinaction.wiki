@@ -42,7 +42,7 @@ Camel内部提供了5中对Exception的处理方式. 其中, DefaultErrorHandler
 ![重试配置-2](attachment/img/5/redelivery-config-2.png)
 
 - 范围(Scope): Camel支持全局(CamelContext)和路由(Route)的异常处理器
-- 
+ 
 	```
 	# Java DSL配置
 	errorHandler(defaultErrorHandler()					#全局异常处理器
