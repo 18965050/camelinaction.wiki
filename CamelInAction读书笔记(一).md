@@ -31,6 +31,8 @@ Exchange是路由过程中的消息容器. 提供了系统交互的不同方式,
 - InOnly: 单向消息(Onw-Way Message). 比如JMS
 - InOut: 请求-响应消息(Request-Response Message).
 
+**注意MEP和EIP概念的不同.**
+
 ![Exchange组成](attachment/img/1/exchange-compose.png) 
 
 
