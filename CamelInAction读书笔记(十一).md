@@ -70,7 +70,7 @@ src
 	class=camelinaction.component.MyComponent
 	```
 - 实现Component, EndPoint, Consumer和Producer
-![实现相应的类](attachment/img/10/implements-component-endpoint-consumer-producer.png)
+![实现相应的类](attachment/img/11/implements-component-endpoint-consumer-producer.png)
 
 ## 自定义拦截器
 Camel中提供了InterceptStrategy,可用于对Processor的拦截. 此接口定义如下:
@@ -81,7 +81,7 @@ public interface InterceptStrategy {
 }
 ```
 
-![单个InterceptorStrategy](attachment/img/10/one-interceptorstrategy.png)
+![单个InterceptorStrategy](attachment/img/11/one-interceptorstrategy.png)
 
 **注意: InterceptorStrategy会对每个Processor进行拦截处理**
 
@@ -92,4 +92,4 @@ context.addInterceptStrategy(new MyInterceptor());
 添加到CamelContext中. 
 
 如果存在多个InterceptorStrategy, 则调用方式变为:
-![多个InterceptorStrategy](attachment/img/10/multi-interceptorstrategy.png)
+![多个InterceptorStrategy](attachment/img/11/multi-interceptorstrategy.png)
