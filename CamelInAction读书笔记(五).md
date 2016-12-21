@@ -1,7 +1,7 @@
 ## 错误处理
 
 ### 错误分类
-Camel中错误可以分为两类: 可恢复错误(irrecoverable error)和不可恢复错误(recoverable error). 
+Camel中错误可以分为两类: 可恢复错误(recoverable error)和不可恢复错误(irrecoverable error). 
 
 前者可通过Camel Exchange的setException()和getException()方法访问; 后者可通过Message的setFault()方法访问
 

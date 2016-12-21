@@ -16,7 +16,7 @@ from("jms:incomingOrders")
 			.to("jms:csvOrders")
 		.otherwise()							
 			.to("jms:badOrders")
-			.stop()  							# otherwise之后停止了, 不在走to逻辑
+			.stop()  							# otherwise之后停止了, 不再走to逻辑
 	.end()
 .to("jms:continuedProcessing");					# 路由到不同通道后归一
 
@@ -116,7 +116,7 @@ from("jms:xmlOrders")
 ### WireTap
 ![WireTap](attachment/img/2/wire-tap.png)
 
-WireTap和Multicasting的区别在于: wireTap对于Tap Destination的消息模式时InOnly异步的, 并不会等待其返回. 
+WireTap和Multicasting的区别在于: wireTap对于Tap Destination的消息模式是InOnly异步的, 并不会等待其返回. 
 
 ```
 # Java DSL

@@ -33,7 +33,7 @@ Camel Bean调用原理流程:
 
 
 ### Bean参数绑定
-- 但参数绑定:
+- 单参数绑定:
 此方法参数会作为消息的In Body
 ![单参数绑定](attachment/img/4/method-single-param-bind.png)
 

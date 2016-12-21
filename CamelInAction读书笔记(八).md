@@ -1,5 +1,5 @@
 ## EIP
-**本章在第二章的基础上, 又介绍了写常用的EIP**
+**本章在第二章的基础上, 又介绍了些常用的EIP**
 
 ### Aggregate EIP
 ![Aggregate EIP](attachment/img/8/aggreate-eip.png)
@@ -45,11 +45,11 @@ Aggregate中的一些其他配置:
 ![Exchange中的其他配置](attachment/img/8/aggreate-other-config.png)
 
 
-Aggregate的存储机制: 默认情况下, Aggregate EIP会将数据保存在内存中, 直到条件满足才会继续下面的流程. 但在此过程中, 如果英语宕机等原因, 则暂存在Aggregate中的数据就会丢失. 因此,Aggregate内部提供了两种存储机制:
+Aggregate的存储机制: 默认情况下, Aggregate EIP会将数据保存在内存中, 直到条件满足才会继续下面的流程. 但在此过程中, 如果因为宕机等原因, 则暂存在Aggregate中的数据就会丢失. 因此,Aggregate内部提供了两种存储机制:
 - AggregationRepository接口: 用于通用的存储操作. 其实现类MemoryAggregationRepository为默认的存储机制
 - RecoverableAggregationRepository接口: 其实现类有HawtDBAggregationRepository (HawtDB是个轻量级的可内嵌的key-value文件数据库)
 
-```
+```java
 #Java DSL
 AggregationRepository myRepo = new HawtDBAggregationRepository("myrepo", "data/myrepo.dat");
 
@@ -89,7 +89,7 @@ RecoverableAggregationRepository的恢复机制:
 ![RecoverableAggregationRepository 成功处理流程](attachment/img/8/recoverableaggregationrepository-success-process.png)
 
 示例:
-```
+```java
     HawtDBAggregationRepository hawtDB = new HawtDBAggregationRepository("myrepo", "data/myrepo.dat");
     // will recover by default
     hawtDB.setUseRecovery(true);
@@ -178,7 +178,7 @@ Route Slip要求有个预先存在的消息头或表达式作为slip对象.
 
 ![Route Slip EIP](attachment/img/8/route-slip-eip.png)
 
-**Route Slip和Recipient List的区别在于: Route Slip是将消息依次传入后面的节点进行处理,不会负责.后面的节点修改的是同一个消息. 会Recipient List将消息复制多份发送到后面的节点,后面每个节点处理的消息不是同一份的. 也就是说: Recipient List效果如同 multicast，routeSliping效果如同 pipeline**
+**Route Slip和Recipient List的区别在于: Route Slip是将消息依次传入后面的节点进行处理,不会负责.后面的节点修改的是同一个消息. 而Recipient List将消息复制多份发送到后面的节点,后面每个节点处理的消息不是同一份的. 也就是说: Recipient List效果如同 multicast，routeSliping效果如同 pipeline**
 
 ```
 template.sendBodyAndHeader("direct:start", "Hello World", "mySlip", "mock:a,mock:c");

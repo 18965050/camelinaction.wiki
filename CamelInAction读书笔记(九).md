@@ -1,6 +1,6 @@
 ## Transaction
 Camel中事务提供分为两步:
-- route from后面紧跟transacted()方法或&lt;transacted$gt;标签
+- route from后面紧跟transacted()方法或&lt;transacted&gt;标签
 - 进行事务配置. 
 
 ![Recipient List](attachment/img/9/transactional-client-eip.png)
